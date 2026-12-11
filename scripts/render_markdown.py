@@ -198,13 +198,13 @@ def page(title: str, body: str, source_name: str) -> str:
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark"><meta name="description" content="Anthropic 与 Ray Dalio 视角下重新理解 AI：中文阅读版">
+<meta name="color-scheme" content="light dark"><meta name="description" content="{safe_title}：中文研究手册阅读版">
 <title>{safe_title}</title>
 <style>{STYLE}</style>
 </head>
 <body id="top">
-<header class="topbar"><div class="topbar-inner"><div class="brand">AI 重新理解手册 · 阅读版</div><div class="tools"><button class="tool-btn" id="theme-toggle" type="button" aria-label="切换明暗主题">切换明暗</button><button class="tool-btn" id="print-page" type="button">打印 / 保存 PDF</button></div></div></header>
-<div class="layout"><nav class="toc" aria-label="页面目录"><h2>目录</h2><ol id="toc-list"></ol></nav><article>{body}<footer>由 <code>{safe_source}</code> 自动生成 · 可通过仓库中的 <code>python scripts/render_markdown.py</code> 重新生成</footer></article></div>
+<header class="topbar"><div class="topbar-inner"><div class="brand">中文研究手册 · 阅读版</div><div class="tools"><button class="tool-btn" id="theme-toggle" type="button" aria-label="切换明暗主题">切换明暗</button><button class="tool-btn" id="print-page" type="button">打印 / 保存 PDF</button></div></div></header>
+<div class="layout"><nav class="toc" aria-label="页面目录"><h2>目录</h2><ol id="toc-list"></ol></nav><article>{body}<footer>由 <code>{safe_source}</code> 自动生成 · 可通过仓库中的 <code>python scripts/render_markdown.py 源文件.md 输出文件.html</code> 重新生成</footer></article></div>
 <a class="back-top" href="#top">回到顶部 ↑</a>
 <script>{SCRIPT}</script>
 </body></html>'''

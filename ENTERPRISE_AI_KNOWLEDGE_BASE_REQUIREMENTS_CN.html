@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark"><meta name="description" content="企业 AI 数据接入与知识库建设：业务需求梳理与功能清单：中文研究手册阅读版">
+<title>企业 AI 数据接入与知识库建设：业务需求梳理与功能清单</title>
+<style>
+:root{color-scheme:light;--bg:#f5f7fa;--paper:#fff;--text:#202832;--muted:#5b6875;--line:#dce3ea;--accent:#176b61;--accent-soft:#e8f3f0;--code:#f0f3f6;--shadow:0 10px 36px rgba(31,48,61,.08)}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#11171c;--paper:#192127;--text:#e8edf0;--muted:#aab6be;--line:#34414b;--accent:#72d2bd;--accent-soft:#203b38;--code:#11191f;--shadow:0 10px 36px rgba(0,0,0,.25)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.78 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.topbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 93%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.topbar-inner{max-width:1200px;margin:auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-size:14px;font-weight:700;letter-spacing:.02em;color:var(--muted)}.tools{display:flex;gap:8px}.tool-btn{border:1px solid var(--line);background:var(--paper);color:var(--text);border-radius:9px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer}.tool-btn:hover{border-color:var(--accent);color:var(--accent)}
+.layout{max-width:1200px;margin:38px auto;padding:0 24px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:34px;align-items:start}.toc{position:sticky;top:78px;max-height:calc(100vh - 100px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 16px;box-shadow:var(--shadow)}.toc h2{font-size:14px;margin:0 0 9px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.toc ol{margin:0;padding-left:20px}.toc li{padding:2px 0;font-size:13px;line-height:1.45}.toc a{color:var(--muted);text-decoration:none}.toc a:hover{color:var(--accent)}.toc .level-3{margin-left:8px;font-size:12px}
+article{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(26px,5vw,68px);box-shadow:var(--shadow)}article h1{font-size:clamp(32px,4vw,48px);line-height:1.2;letter-spacing:-.035em;margin:0 0 24px;color:var(--text)}article h2{font-size:clamp(24px,3vw,32px);line-height:1.35;margin:2.3em 0 .7em;padding-bottom:.35em;border-bottom:1px solid var(--line);letter-spacing:-.02em}article h3{font-size:21px;line-height:1.4;margin:1.8em 0 .6em;color:var(--accent)}article h4{font-size:18px;margin:1.5em 0 .5em}p{margin:.8em 0}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{text-decoration-thickness:2px}strong{font-weight:700}blockquote{margin:1.3em 0;padding:14px 20px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;color:var(--text)}blockquote p{margin:.2em 0}.content-list{padding-left:1.5em;margin:.7em 0 1.1em}.content-list li{padding-left:.25em;margin:.35em 0}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--code);padding:.14em .38em;border-radius:5px;font-size:.88em}pre{overflow:auto;background:var(--code);padding:18px 20px;border-radius:10px;border:1px solid var(--line);font-size:14px;line-height:1.55}pre code{padding:0;background:none}.table-wrap{overflow-x:auto;margin:1.1em 0 1.6em;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6;min-width:560px}th,td{text-align:left;vertical-align:top;padding:11px 13px;border-bottom:1px solid var(--line)}th{background:var(--accent-soft);font-weight:700}tr:last-child td{border-bottom:0}td:first-child{font-weight:600}hr{border:0;border-top:1px solid var(--line);margin:2em 0}.back-top{position:fixed;right:22px;bottom:22px;background:var(--accent);color:#fff;text-decoration:none;padding:9px 13px;border-radius:999px;font-size:14px;box-shadow:var(--shadow)}footer{text-align:center;color:var(--muted);font-size:13px;padding:25px}
+@media(max-width:900px){.layout{grid-template-columns:1fr;margin:18px auto}.toc{position:relative;top:auto;max-height:260px}.layout{gap:16px}article{padding:26px}}@media(max-width:600px){body{font-size:16px}.topbar-inner{padding:10px 14px}.brand{max-width:55%;line-height:1.3}.layout{padding:0 10px}.toc{padding:14px}article{padding:22px 18px;border-radius:12px}article h2{margin-top:1.8em}.tools .tool-btn{padding:7px 9px;font-size:12px}}
+@media print{body{background:#fff;color:#111;font-size:11pt}.topbar,.toc,.back-top{display:none!important}.layout{display:block;max-width:none;margin:0;padding:0}article{border:0;box-shadow:none;padding:0}a{color:#111;text-decoration:underline}a[href^="http"]:after{content:" (" attr(href) ")";font-size:8pt;word-break:break-all}table{font-size:9pt;min-width:0}th,td{padding:6px;border:1px solid #bbb}h2,h3{break-after:avoid}tr,blockquote,pre{break-inside:avoid}}
+</style>
+</head>
+<body id="top">
+<header class="topbar"><div class="topbar-inner"><div class="brand">中文研究手册 · 阅读版</div><div class="tools"><button class="tool-btn" id="theme-toggle" type="button" aria-label="切换明暗主题">切换明暗</button><button class="tool-btn" id="print-page" type="button">打印 / 保存 PDF</button></div></div></header>
+<div class="layout"><nav class="toc" aria-label="页面目录"><h2>目录</h2><ol id="toc-list"></ol></nav><article><h1 id="企业-ai-数据接入与知识库建设业务需求梳理与功能清单">企业 AI 数据接入与知识库建设：业务需求梳理与功能清单</h1>
+<blockquote><p><strong>调研阶段：需求定义，不是最终技术选型。</strong> 资料截点：2026-12-11（UTC）。目标是把“外部系统数据接入—企业知识检索—AI 工作流—业务系统接口”拆成可访谈、可排期、可验收的需求。当前未获知行业、源系统清单、数据量、部署边界、用户规模和预算，因此以下优先级是建议基线，需由业务方确认后冻结。</p></blockquote>
+<h2 id="1-先把需求说准确不是把所有数据喂给模型">1. 先把需求说准确：不是把所有数据喂给模型</h2>
+<p>需要建设的是一套<strong>受权限控制、可追溯、持续同步的企业知识与 AI 工作流平台</strong>。它至少包含四层：</p>
+<ol class="content-list">
+<li><strong>数据连接与治理</strong>：从获准的业务系统读取数据，记录来源、所有者、权限、更新时间、保留期限和同步状态。</li>
+<li><strong>知识处理与检索</strong>：把文档、表格、邮件、记录等转换为可搜索内容；支持过滤、全文/关键词与语义检索、引用和权限裁剪。</li>
+<li><strong>AI 工作流</strong>：模型根据检索到的证据完成问答、摘要、分类、草稿或受控工具调用；高影响操作由人审核。</li>
+<li><strong>接口与运营</strong>：通过 Web、API、MCP 或业务系统插件使用能力，并持续观测质量、成本、权限与同步健康度。</li>
+</ol>
+<p><strong>关键纠偏：知识通常不需要通过微调“写进大模型权重”。</strong>在企业知识变化频繁、需要显示出处或按用户权限隔离的场景，优先从 RAG（检索增强生成）起步：知识留在企业控制的存储/索引里，回答时检索相关片段交给模型。微调更适合稳定的格式、语气、分类标准或任务行为，不是批量导入公司事实的默认办法。Anthropic 的 RAG 实践材料也将检索质量和端到端回答质量分开评估。<a href="https://platform.claude.com/cookbook/capabilities-retrieval-augmented-generation-guide" target="_blank" rel="noopener noreferrer">1</a></p>
+<blockquote><p><strong>“本地知识库”必须先定义清楚。</strong>它可能指本地磁盘、企业自管服务器、私有云/VPC、或仅指企业自有的数据库与向量索引。即使索引部署在本地，只要提示词、文档片段或 embedding 请求发往云端模型/第三方服务，相关数据仍然离开本地边界。必须逐项确认数据驻留位置、模型调用路径、供应商留存策略、日志位置和备份位置。</p></blockquote>
+<h2 id="2-目标业务与优先场景">2. 目标业务与优先场景</h2>
+<h3 id="21-业务目标建议业务负责人确认指标基线">2.1 业务目标（建议业务负责人确认指标基线）</h3>
+<ul class="content-list">
+<li>员工可以在权限范围内，用自然语言查找公司制度、产品资料、项目文档和历史案例。</li>
+<li>回答提供可点击的来源、段落/页码、版本和更新时间；资料不足时明确说不知道或转人工。</li>
+<li>在获准范围内减少重复检索、复制粘贴、工单分类、会议纪要整理和资料初稿工作。</li>
+<li>保留现有业务系统作为事实源；知识库可重建、可删除、可追踪，不成为新的“影子数据孤岛”。</li>
+<li>逐步复用连接器、权限和评测资产，把一个场景扩展为多个可管理的 AI 工作流。</li>
+</ul>
+<h3 id="22-首期候选场景先选一个主场景不要同时做全公司-copilot">2.2 首期候选场景（先选一个主场景，不要同时做全公司 Copilot）</h3>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">场景</th>
+<th scope="col">数据输入</th>
+<th scope="col">首期 AI 输出</th>
+<th scope="col">主要验收指标</th>
+<th scope="col">风险/限制</th>
+</tr></thead><tbody>
+<tr>
+<td>内部知识问答</td>
+<td>SOP、政策、产品/项目文档</td>
+<td>有出处的答案、相关文档链接</td>
+<td>答案正确率、引用正确率、无答案时的拒答率、响应时间</td>
+<td>权限穿透、过时版本、文档冲突</td>
+</tr>
+<tr>
+<td>客服/售前辅助</td>
+<td>FAQ、产品手册、已批准案例、工单</td>
+<td>回复草稿、依据、建议下一步</td>
+<td>采纳率、人工修改率、处理时长、错误承诺率</td>
+<td>客户隐私、未批准价格/承诺</td>
+</tr>
+<tr>
+<td>销售/项目资料助手</td>
+<td>CRM 字段、提案、项目文件</td>
+<td>客户/项目摘要、资料草稿、缺失项</td>
+<td>整理耗时、字段准确率、来源覆盖率</td>
+<td>CRM 权限与客户隔离</td>
+</tr>
+<tr>
+<td>工单/合同/表单分流</td>
+<td>结构化记录、邮件、模板</td>
+<td>分类、抽取、风险提示、草稿</td>
+<td>分类准确率、漏报率、人工复核比例</td>
+<td>错误自动执行或法律影响</td>
+</tr>
+</tbody></table></div>
+<h2 id="3-数据接入策略不要把全量抽取当成默认需求">3. 数据接入策略：不要把“全量抽取”当成默认需求</h2>
+<p>先建立<strong>数据源台账</strong>，再按每个工作流所需字段/文档建立最小授权范围。对于经常变化的交易数据、含大量个人信息的数据，优先考虑按需查询或仅同步必要字段；对已批准的制度、手册和稳定知识，可做受控索引。能否全量导出受源系统 API、合同/许可、管理员权限、配额及数据治理要求限制，不能仅凭技术可行就默认允许。</p>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">模式</th>
+<th scope="col">做法</th>
+<th scope="col">适用情况</th>
+<th scope="col">主要取舍</th>
+</tr></thead><tbody>
+<tr>
+<td>全量复制/定期快照</td>
+<td>导入内容副本、构建完整索引</td>
+<td>获准的静态或中低频文档；需要统一检索</td>
+<td>查询快，索引易用；有重复、过时、删除不同步和驻留风险</td>
+</tr>
+<tr>
+<td>增量同步</td>
+<td>首次基线后读取新增/更新/删除事件或变更游标</td>
+<td>需要持续保持企业副本新鲜</td>
+<td>降低重复拉取与 API 压力；必须处理游标过期、重放、限流和漏事件</td>
+</tr>
+<tr>
+<td>联邦/实时查询</td>
+<td>用户提问时调用源系统 API，只取需要结果</td>
+<td>实时、权限敏感、数据量大或源系统频繁变动</td>
+<td>减少长期副本；运行依赖源系统延迟、可用性和查询能力</td>
+</tr>
+<tr>
+<td>混合模式（推荐常见起点）</td>
+<td>文档做索引；结构化敏感/时效数据按需查询</td>
+<td>同时有静态知识和实时业务记录</td>
+<td>架构稍复杂，但通常比“所有东西都复制”更合适</td>
+</tr>
+</tbody></table></div>
+<p>Microsoft Graph 的官方变更追踪文档展示了增量同步常见模式：初始同步之后保存服务端返回的状态链接，只获取后续变化；删除事件也应同步处理。<a href="https://learn.microsoft.com/en-us/graph/delta-query-overview" target="_blank" rel="noopener noreferrer">2</a> 不是每个源系统都有 delta API 或 webhook，因此连接器需求必须逐系统核实。</p>
+<h3 id="31-数据源接入清单">3.1 数据源接入清单</h3>
+<p>每个候选系统（如 SharePoint/Drive、Notion、Slack/邮件、CRM、工单、ERP/数据库、文件服务器）逐项登记：</p>
+<ul class="content-list">
+<li>系统名、业务负责人、技术负责人、系统租户/环境、是否为权威事实源。</li>
+<li>允许的对象/空间/表/文件夹/记录范围；只读或读写；数据所有权、合同与许可依据。</li>
+<li>API、数据库视图、导出、webhook、增量游标、批量/速率限制、分页、失败重试及回滚方式。</li>
+<li>身份映射：用户、组、团队、记录所有者、外部客户/项目隔离关系；权限是继承还是对象级。</li>
+<li>数据类型与格式：PDF、Office、邮件、聊天、图片扫描件、网页、表格、数据库记录、附件、音视频。</li>
+<li>个人信息/敏感信息、商业秘密、客户隔离、保密等级、数据驻留与保留要求。</li>
+<li>修改/删除的传播规则、归档与版本处理、同步频率、目标新鲜度、可接受延迟。</li>
+<li>连接凭证归属、最小权限范围、轮换方式、访问审计、速率限制和供应商条款。</li>
+</ul>
+<h2 id="4-业务需求br与功能清单fr">4. 业务需求（BR）与功能清单（FR）</h2>
+<p>优先级说明：<strong>P0 = MVP 上线必需；P1 = 受控扩展；P2 = 后续优化</strong>。P0 不是所有功能一次性都上线，而是至少建立对应安全边界和验收能力。</p>
+<h3 id="41-数据源管理与采集">4.1 数据源管理与采集</h3>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">ID</th>
+<th scope="col">需求/功能</th>
+<th scope="col">优先级</th>
+<th scope="col">验收要点</th>
+</tr></thead><tbody>
+<tr>
+<td>D-01</td>
+<td>数据源注册、连接测试、健康状态</td>
+<td>P0</td>
+<td>管理员可看到每个连接器的授权主体、数据范围、最近成功时间和错误原因</td>
+</tr>
+<tr>
+<td>D-02</td>
+<td>OAuth/API Key/服务账号凭证管理</td>
+<td>P0</td>
+<td>凭证放在密钥库，不进代码、提示词或日志；可撤销、轮换、到期告警</td>
+</tr>
+<tr>
+<td>D-03</td>
+<td>全量首同步、分页、断点续传、限流与退避重试</td>
+<td>P0</td>
+<td>中断后可续跑；重复事件幂等；失败对象可单独重跑，不要求整库重做</td>
+</tr>
+<tr>
+<td>D-04</td>
+<td>增量更新（delta/webhook/时间戳/CDC）</td>
+<td>P0</td>
+<td>保存同步游标；幂等处理；按各源系统语义重放/补偿</td>
+</tr>
+<tr>
+<td>D-05</td>
+<td>删除、撤权、移动、归档和版本传播</td>
+<td>P0</td>
+<td>源记录删除或用户失权后，按 SLA 从在线索引中撤下；记录删除日志与完成状态</td>
+</tr>
+<tr>
+<td>D-06</td>
+<td>数据范围配置（空间/文件夹/表/字段/时间窗）</td>
+<td>P0</td>
+<td>默认不扫全租户；管理员能预览范围、估算记录量并批准</td>
+</tr>
+<tr>
+<td>D-07</td>
+<td>Connector SDK/适配器框架</td>
+<td>P1</td>
+<td>新连接器可复用分页、限流、错误、身份映射、审计和测试规范</td>
+</tr>
+<tr>
+<td>D-08</td>
+<td>同步计划、人工触发、增量/全量重建、死信队列</td>
+<td>P1</td>
+<td>运营者可查失败项和重试；全量重建不覆盖仍可用的旧索引，支持原子切换</td>
+</tr>
+<tr>
+<td>D-09</td>
+<td>连接器兼容性/健康告警</td>
+<td>P1</td>
+<td>供应商 API 变更、授权过期、schema 变化、游标过期时可监控并告警</td>
+</tr>
+</tbody></table></div>
+<h3 id="42-内容治理解析与知识库">4.2 内容治理、解析与知识库</h3>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">ID</th>
+<th scope="col">需求/功能</th>
+<th scope="col">优先级</th>
+<th scope="col">验收要点</th>
+</tr></thead><tbody>
+<tr>
+<td>K-01</td>
+<td>原始来源与元数据保留</td>
+<td>P0</td>
+<td>每条内容能追溯 source ID、原始链接、版本、所有者、创建/更新时间、权限和同步批次</td>
+</tr>
+<tr>
+<td>K-02</td>
+<td>常见文档解析与规范化</td>
+<td>P0</td>
+<td>PDF/Office/HTML/纯文本/CSV 等输出可搜索文本；解析失败可见而非静默丢弃</td>
+</tr>
+<tr>
+<td>K-03</td>
+<td>OCR/表格/图片/扫描件处理</td>
+<td>P1</td>
+<td>先按真实语料抽样测试；记录 OCR 置信度、语言、页码；低置信内容标记人工复核</td>
+</tr>
+<tr>
+<td>K-04</td>
+<td>去重、版本、过期与冲突标注</td>
+<td>P0</td>
+<td>同一内容避免重复计入；新旧版本可识别；冲突规则可配置且展示来源时间</td>
+</tr>
+<tr>
+<td>K-05</td>
+<td>元数据、标签、分域/分租户知识库</td>
+<td>P0</td>
+<td>可按部门、项目、客户、文档类型、保密级别过滤；租户/客户隔离有自动化测试</td>
+</tr>
+<tr>
+<td>K-06</td>
+<td>分块、标题继承、表格结构保留</td>
+<td>P0</td>
+<td>搜索结果保留上下文、页码/段落；chunk 与源文档稳定关联，可追溯重建</td>
+</tr>
+<tr>
+<td>K-07</td>
+<td>混合检索（关键词/BM25 + 向量）</td>
+<td>P0</td>
+<td>同义语义与精确编号/专名均可命中；可独立评估召回和相关性</td>
+</tr>
+<tr>
+<td>K-08</td>
+<td>重排序、查询改写、摘要索引</td>
+<td>P1</td>
+<td>仅在真实问题集证明收益后启用；同时记录延迟、费用和质量变化</td>
+</tr>
+<tr>
+<td>K-09</td>
+<td>文档删除、索引重建、保留期限</td>
+<td>P0</td>
+<td>删除从原件副本、文本、向量、缓存、日志/备份等相关存储逐层定义完成/例外路径</td>
+</tr>
+<tr>
+<td>K-10</td>
+<td>文档可见性/质量仪表盘</td>
+<td>P1</td>
+<td>展示接入量、解析失败率、过期文档数、无权限/无归属内容和最近索引时间</td>
+</tr>
+</tbody></table></div>
+<h3 id="43-企业搜索问答与助手">4.3 企业搜索、问答与助手</h3>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">ID</th>
+<th scope="col">需求/功能</th>
+<th scope="col">优先级</th>
+<th scope="col">验收要点</th>
+</tr></thead><tbody>
+<tr>
+<td>A-01</td>
+<td>自然语言问答与关键词搜索</td>
+<td>P0</td>
+<td>用户在授权范围内检索；支持精确搜索、筛选、排序和无结果状态</td>
+</tr>
+<tr>
+<td>A-02</td>
+<td>检索前授权过滤</td>
+<td>P0</td>
+<td>用户/组/租户权限在结果交给模型前执行；不能仅依赖 prompt 要求模型“不要泄露”</td>
+</tr>
+<tr>
+<td>A-03</td>
+<td>逐条引用、原文跳转</td>
+<td>P0</td>
+<td>回答中的事实能定位到文档及页码/段落/记录；引用不存在或内容不支持时算失败</td>
+</tr>
+<tr>
+<td>A-04</td>
+<td>不确定性/拒答/转人工</td>
+<td>P0</td>
+<td>证据不足、冲突、过期或权限不足时不编造；可提示缺资料或提交人工处理</td>
+</tr>
+<tr>
+<td>A-05</td>
+<td>对话历史与工作区隔离</td>
+<td>P0</td>
+<td>明确历史保留、导出、删除及何时不用于后续检索；不能把一个用户会话泄漏到另一用户</td>
+</tr>
+<tr>
+<td>A-06</td>
+<td>多文档综合、摘要、对比</td>
+<td>P1</td>
+<td>展示综合结论对应的多条证据、时间与冲突点；与单文档问答分别评测</td>
+</tr>
+<tr>
+<td>A-07</td>
+<td>回答反馈、纠错与知识修订流程</td>
+<td>P1</td>
+<td>“错误/过时/权限问题”进入可追踪队列；反馈不能未经核验就自动写回知识库</td>
+</tr>
+<tr>
+<td>A-08</td>
+<td>多语言、同义词、领域词典</td>
+<td>P1</td>
+<td>依据真实语料与员工问题测试；保存术语映射与版本</td>
+</tr>
+</tbody></table></div>
+<p>Anthropic 的官方 RAG Cookbook 建议拆开评估检索与最终答案，示例指标包含 Precision、Recall、F1、MRR 和端到端准确率。<a href="https://platform.claude.com/cookbook/capabilities-retrieval-augmented-generation-guide" target="_blank" rel="noopener noreferrer">1</a> 另一篇 Anthropic 研究展示了结合 BM25、向量检索和 reranker 的方案，但其测量结果来自特定语料、模型和实验配置，不能直接当作本企业可承诺的提升幅度。<a href="https://www.anthropic.com/research/contextual-retrieval" target="_blank" rel="noopener noreferrer">3</a></p>
+<h3 id="44-ai-工作流与工具执行">4.4 AI 工作流与工具执行</h3>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">ID</th>
+<th scope="col">需求/功能</th>
+<th scope="col">优先级</th>
+<th scope="col">验收要点</th>
+</tr></thead><tbody>
+<tr>
+<td>W-01</td>
+<td>可配置工作流：触发—检索—模型—校验—输出</td>
+<td>P0</td>
+<td>工作流有版本、责任人、输入/输出 schema、失败路径和执行记录</td>
+</tr>
+<tr>
+<td>W-02</td>
+<td>Prompt/模型/知识库版本管理</td>
+<td>P0</td>
+<td>发布前测试、版本回滚；变更可追溯；不同环境隔离</td>
+</tr>
+<tr>
+<td>W-03</td>
+<td>结构化输出与业务规则校验</td>
+<td>P0</td>
+<td>JSON/schema、字段范围、枚举、必填项由代码校验，不把校验交给模型口头保证</td>
+</tr>
+<tr>
+<td>W-04</td>
+<td>只读工具调用与查询</td>
+<td>P0</td>
+<td>只暴露任务必需的最小工具；按用户身份授权；参数验证、超时和调用审计</td>
+</tr>
+<tr>
+<td>W-05</td>
+<td>写操作的人类确认</td>
+<td>P0（如启用写入）</td>
+<td>发邮件、改 CRM、建工单、审批、付款等外部副作用默认预览+确认；高风险可强制双人审批</td>
+</tr>
+<tr>
+<td>W-06</td>
+<td>幂等、重试、超时和补偿</td>
+<td>P0</td>
+<td>同一任务重试不重复创建/发送；部分失败可恢复；可取消长任务</td>
+</tr>
+<tr>
+<td>W-07</td>
+<td>工作流模板/审批节点/人工接管</td>
+<td>P1</td>
+<td>业务人员可接管、补充信息、驳回或编辑 AI 草稿；保留责任链</td>
+</tr>
+<tr>
+<td>W-08</td>
+<td>Agent 自主循环/跨系统多步执行</td>
+<td>P2</td>
+<td>先有只读试验、工具白名单、预算/步数上限、沙箱和人工停机按钮，再逐步放权</td>
+</tr>
+</tbody></table></div>
+<p>MCP 可用于统一暴露 AI 可调用的资源和工具，但它是连接/协议层，不替代源系统 API、身份授权、业务规则或审计。MCP 官方规范明确强调用户同意、数据隐私与工具安全；调用任意工具都应按高权限操作设计，而不是因为“接了 MCP”就自然安全。<a href="https://modelcontextprotocol.io/specification/2025-11-25" target="_blank" rel="noopener noreferrer">4</a></p>
+<h3 id="45-ai-接口集成与开发者体验">4.5 AI 接口、集成与开发者体验</h3>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">ID</th>
+<th scope="col">需求/功能</th>
+<th scope="col">优先级</th>
+<th scope="col">验收要点</th>
+</tr></thead><tbody>
+<tr>
+<td>I-01</td>
+<td>统一模型网关/Provider Adapter</td>
+<td>P0</td>
+<td>将内部业务 API 与特定模型厂商解耦；模型、区域、版本、费用、超时策略可配置</td>
+</tr>
+<tr>
+<td>I-02</td>
+<td>标准 REST API 与版本策略</td>
+<td>P0</td>
+<td>文档化认证、请求/响应 schema、错误码、速率限制、分页、幂等键与兼容策略</td>
+</tr>
+<tr>
+<td>I-03</td>
+<td>流式响应、取消、超时和异步任务</td>
+<td>P1</td>
+<td>对长任务提供任务 ID、状态、进度/事件、取消接口和超时后的明确状态</td>
+</tr>
+<tr>
+<td>I-04</td>
+<td>MCP Server（工具/资源）</td>
+<td>P1</td>
+<td>按角色/工作区暴露最小能力；可禁用单一工具；支持版本兼容和独立审计</td>
+</tr>
+<tr>
+<td>I-05</td>
+<td>Webhooks/事件通知</td>
+<td>P1</td>
+<td>签名验证、重试、去重、失败队列；不能把敏感内容直接塞进外部通知</td>
+</tr>
+<tr>
+<td>I-06</td>
+<td>SDK/示例/沙盒</td>
+<td>P1</td>
+<td>提供测试租户、API 示例、轮换凭证和错误处理示例；不使用生产个人数据作演示</td>
+</tr>
+<tr>
+<td>I-07</td>
+<td>SSO、OAuth、服务账号、RBAC/ABAC</td>
+<td>P0</td>
+<td>用户请求端到端身份可追踪；管理员、普通用户、审计员、连接器服务身份职责分离</td>
+</tr>
+<tr>
+<td>I-08</td>
+<td>API 目录、权限申请与撤销</td>
+<td>P1</td>
+<td>每个接口有负责人、用途、数据范围、调用方、版本、弃用日期和审查记录</td>
+</tr>
+</tbody></table></div>
+<p><strong>接口原则：</strong>用户端、业务应用和 Agent 使用稳定的内部 API；数据系统适配器封装厂商 API；MCP 可作为某些 AI Host 的适配面。不要让模型直接持有数据库管理员账号或任意 SQL 权限，也不要把所有系统都暴露成可写工具。</p>
+<h3 id="46-安全隐私治理与运维">4.6 安全、隐私、治理与运维</h3>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">ID</th>
+<th scope="col">需求/功能</th>
+<th scope="col">优先级</th>
+<th scope="col">验收要点</th>
+</tr></thead><tbody>
+<tr>
+<td>G-01</td>
+<td>数据分级、用途/授权台账</td>
+<td>P0</td>
+<td>每个源说明允许用途、受限字段、负责人、保留期限和供应商传输边界</td>
+</tr>
+<tr>
+<td>G-02</td>
+<td>最小权限、记录级 ACL、租户隔离</td>
+<td>P0</td>
+<td>过滤在检索阶段执行；共享向量库也要做 tenant/ACL 隔离和越权测试</td>
+</tr>
+<tr>
+<td>G-03</td>
+<td>传输/静态加密、秘密管理</td>
+<td>P0</td>
+<td>TLS、密钥轮换、备份保护、连接凭证不落明文日志；制定密钥失窃应急流程</td>
+</tr>
+<tr>
+<td>G-04</td>
+<td>PII/机密识别与脱敏</td>
+<td>P0</td>
+<td>定义进入索引、进入模型、进入日志三套策略；抽样验证漏检与误报</td>
+</tr>
+<tr>
+<td>G-05</td>
+<td>审计日志</td>
+<td>P0</td>
+<td>记录谁在何时查了什么数据、用了哪个模型/工作流/工具、审批结果和输出去向；日志访问受限</td>
+</tr>
+<tr>
+<td>G-06</td>
+<td>数据驻留/模型供应商配置</td>
+<td>P0</td>
+<td>对每个 Provider 明示请求是否离开自管边界、处理区域、保留/训练条款和替代路由</td>
+</tr>
+<tr>
+<td>G-07</td>
+<td>删除/更正请求贯通</td>
+<td>P0</td>
+<td>从源记录到抽取缓存、文档原文、chunk、embedding、检索缓存和下游副本定义删除/更正策略</td>
+</tr>
+<tr>
+<td>G-08</td>
+<td>风险评估与审批</td>
+<td>P0</td>
+<td>按使用场景风险分级；客户/员工重大决策、法律/财务/安全事项必须有人负责复核</td>
+</tr>
+<tr>
+<td>G-09</td>
+<td>Prompt injection/恶意文档防护</td>
+<td>P0</td>
+<td>把外部文档视为不可信数据；不允许文档指令改变权限/执行规则；工具授权在模型外校验</td>
+</tr>
+<tr>
+<td>G-10</td>
+<td>备份、恢复、灾备、事件响应</td>
+<td>P1</td>
+<td>定期恢复演练；可回滚错误导入/错误索引；安全事件有隔离、取证、通知和修复流程</td>
+</tr>
+<tr>
+<td>G-11</td>
+<td>使用量、成本、延迟、配额</td>
+<td>P0</td>
+<td>按用户/部门/工作流记录推理、检索、embedding、存储成本；设预算阈值和异常告警</td>
+</tr>
+<tr>
+<td>G-12</td>
+<td>留存、删除与审计策略配置</td>
+<td>P0</td>
+<td>明确在线数据、日志、备份的生命周期；每个例外有责任人和期限</td>
+</tr>
+</tbody></table></div>
+<p>NIST 的生成式 AI 风险管理画像提供自愿性框架，按 Govern、Map、Measure、Manage 组织风险管理；可用来组织场景责任人、风险评估、测试和上线后监控，不应误称为法规认证。<a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" target="_blank" rel="noopener noreferrer">5</a> 若涉及加州消费者个人信息，需评估 CCPA/CPRA 的适用性；加州法强调与已披露目的相称的收集/使用/保留，并包含删除权及其例外。<a href="https://cppa.ca.gov/regulations/pdf/ccpa_statute.pdf" target="_blank" rel="noopener noreferrer">6</a> 若处理中国境内个人信息，PIPL 包含目的明确、最小必要、最短必要保存期限等要求。<a href="https://jtt.sc.gov.cn/jtt/kjhxxh/2024/2/27/547251a172e748b5b001d9d38292d133.shtml" target="_blank" rel="noopener noreferrer">7</a> <strong>适用范围要由法律/隐私负责人按实体、用户、数据流和跨境情况确认；本清单不是法律意见。</strong></p>
+<p>OWASP 的 LLM 应用安全项目将提示注入、敏感信息泄露、过度代理权限等作为重点风险类别；因此，权限检查、工具白名单和高影响动作审批必须在模型之外由确定性代码执行。<a href="https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/" target="_blank" rel="noopener noreferrer">8</a></p>
+<h3 id="47-质量评测与运营指标">4.7 质量评测与运营指标</h3>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">维度</th>
+<th scope="col">建议指标</th>
+<th scope="col">说明</th>
+</tr></thead><tbody>
+<tr>
+<td>数据同步</td>
+<td>覆盖率、更新延迟、失败率、删除传播完成率</td>
+<td>按源系统与数据对象观察；不要把“处理过的文档数”当知识质量</td>
+</tr>
+<tr>
+<td>解析/知识</td>
+<td>解析成功率、重复率、过期比例、权限元数据完整率</td>
+<td>OCR 等低置信结果需单独标记</td>
+</tr>
+<tr>
+<td>检索</td>
+<td>Recall@k、Precision@k、MRR、正确来源命中率</td>
+<td>判断正确证据有没有被取回，和模型生成质量分开</td>
+</tr>
+<tr>
+<td>回答</td>
+<td>正确性、引用准确率、忠实度、拒答适当性、覆盖率</td>
+<td>使用真实问题集和人工评审；不能只看模型自评</td>
+</tr>
+<tr>
+<td>工作流</td>
+<td>任务完成率、人工接管率、返工率、错误副作用数</td>
+<td>对写入/发送动作单独统计，不用总体满意度掩盖风险</td>
+</tr>
+<tr>
+<td>运营</td>
+<td>P50/P95 延迟、单次/每用户成本、可用性、告警恢复时间</td>
+<td>同时看质量、成本和延迟的权衡</td>
+</tr>
+<tr>
+<td>安全</td>
+<td>越权检索测试通过率、提示注入测试、秘密泄露/误写事件</td>
+<td>高危安全指标目标应为零；定期进行攻击模拟和审查</td>
+</tr>
+</tbody></table></div>
+<p>最低限度先建一套<strong>基准问题集</strong>：真实员工问题、对应正确答案、支持它的来源文档、权限角色、预期拒答/澄清案例。每次更换解析器、分块、embedding、检索参数、模型、prompt 或工作流，都用同一组回归测试。RAG 质量必须在真实企业语料中度量，供应商研究数据只可作设计参考。</p>
+<h2 id="5-建议的-mvp-边界与上线验收">5. 建议的 MVP 边界与上线验收</h2>
+<h3 id="mvp第-1-阶段建议范围">MVP（第 1 阶段）建议范围</h3>
+<ul class="content-list">
+<li>选 <strong>1 个部门、1 个主流程、2–3 个数据源</strong>；首期只读，不全量覆盖所有系统。</li>
+<li>优先接入一个文档库和一个协作/业务系统；先选择有稳定 API、明确数据所有者和可读权限的源。</li>
+<li>先做目录/文本/常用文件解析；扫描 PDF、图片、复杂 Excel、语音等按语料验证后再纳入。</li>
+<li>构建一个有引用的内部问答或草稿助手；检索前权限过滤；允许“找不到/需要人工确认”。</li>
+<li>通过公司批准的模型 API 或经过审查的本地模型调用；设置数据类别与 Provider 路由规则。</li>
+<li>有管理后台/脚本可查看同步状态、失败对象、来源链接、权限元数据、删除状态和模型成本。</li>
+<li><strong>不做</strong>无人监督写回业务系统、自动对外承诺、自动审批/付款或“让 Agent 任意操作所有软件”。</li>
+</ul>
+<h3 id="上线门槛建议目标需业务方设阈值">上线门槛（建议目标，需业务方设阈值）</h3>
+<ol class="content-list">
+<li>权限测试：至少覆盖跨部门、离职/撤权、外部客户/项目隔离、直接链接访问等用例；越权数据不得进入模型上下文。</li>
+<li>引用测试：对基准集中的事实型问题，回答引用应能打开到正确源；无可靠来源时应拒答或说明不确定。</li>
+<li>同步测试：新增、更新、删除、移动、撤权和同步中断恢复均有端到端测试与可观测记录。</li>
+<li>隐私测试：验证敏感字段是否被屏蔽/脱敏、哪些内容发送到外部模型、日志中是否残留提示词/附件内容。</li>
+<li>安全测试：恶意文档/提示注入、越权 API 调用、工具参数篡改、重复重试等场景通过测试。</li>
+<li>业务价值：与旧流程对照，量化每任务时间、人工修改、错误率、采用率和全成本；必须由流程负责人签字。</li>
+<li>回滚演练：可停用模型/连接器、撤下索引、恢复上一版本工作流并保留审计证据。</li>
+</ol>
+<h2 id="6-需求访谈提纲先访谈再冻结功能">6. 需求访谈提纲（先访谈再冻结功能）</h2>
+<h3 id="业务与流程">业务与流程</h3>
+<ul class="content-list">
+<li>当前最费时间/重复度最高的三个任务是什么？现有步骤、每周量、参与角色、异常和返工在哪里？</li>
+<li>第一阶段究竟是“找资料/回答问题”，还是“生成草稿/写回系统”？错误成本与人工复核方式是什么？</li>
+<li>现在的基线指标是什么？哪个负责人会认可时间节省、准确率、收入或风险控制的改善？</li>
+<li>谁会每日使用？谁是业务负责人？谁负责最终审批与纠错？</li>
+</ul>
+<h3 id="数据与权限">数据与权限</h3>
+<ul class="content-list">
+<li>列出所有源系统、数据 owner、对象范围、规模、格式、更新频率与导出/API 权限。</li>
+<li>哪些信息绝不允许离开公司控制域？哪些可给已批准的模型供应商处理？</li>
+<li>当前源系统有哪些群组/文件夹/行级权限？有多少“有权限但不知道内容所有者”的共享盘？</li>
+<li>源系统删除、客户终止合作、员工离职后，知识副本需多久撤下？备份保留规则是什么？</li>
+<li>是否涉及加州、中国或其他司法辖区的个人信息、健康/支付/金融、教育、未成年人、客户机密或跨境传输？</li>
+</ul>
+<h3 id="技术与运营">技术与运营</h3>
+<ul class="content-list">
+<li>可用部署边界是企业自管服务器、私有云、云上托管还是混合？GPU/存储/网络/备份现状如何？</li>
+<li>计划支持哪些身份源、SSO、MFA、权限组、模型供应商和区域？</li>
+<li>预期用户数、每日问题量、文件总量、单文件大小、P95 响应时间与月预算？</li>
+<li>谁负责源系统 API 变更、连接器故障、知识质量、模型评测、权限审计和安全事件？</li>
+</ul>
+<h3 id="posner名称待确认">“Posner”名称待确认</h3>
+<p>用户提到“Posner 一直比较火”，当前不将其映射为某个确定产品。若指某款 Agent/编排平台，请确认<strong>准确名称、版本/云服务、本地部署要求、是否必须接入</strong>。在确认前，本清单采用工具/工作流平台中立设计；附图中的 Claude Code 只作为 Agent/开发协作相关参考，不据此假定产品选型。</p>
+<h2 id="7-推荐实施顺序阶段门而非固定工期承诺">7. 推荐实施顺序（阶段门，而非固定工期承诺）</h2>
+<ol class="content-list">
+<li><strong>需求发现与数据盘点</strong>：选主流程；画现状流程；整理系统/数据/权限台账；明确“本地”定义、禁止数据流和关键指标。</li>
+<li><strong>小样本技术验证</strong>：取经授权的代表性文档；比较解析/OCR、关键词与向量混合检索、引用效果、云端与本地模型边界；建立基准问题集。</li>
+<li><strong>只读 MVP</strong>：建设一两个高价值连接器、增量同步、权限过滤、可引用问答和运维审计；进行用户试点，不接高风险写操作。</li>
+<li><strong>评测与生产化</strong>：根据失败样本优化数据清理/分块/检索；补齐告警、成本控制、删除传播、恢复演练、安全测试和服务等级。</li>
+<li><strong>工作流扩展</strong>：增加结构化提取、草稿、人工审批和有限写操作；每种工具单独授权、评估和灰度发布。</li>
+<li><strong>平台化</strong>：沉淀连接器 SDK、模型网关、MCP/REST 接口、模板与评测平台；按业务收益逐个接入新系统。</li>
+</ol>
+<h2 id="8-推荐逻辑架构概念不锁定厂商">8. 推荐逻辑架构（概念，不锁定厂商）</h2>
+<pre><code class="language-text">企业身份/SSO ── 用户、组、租户、权限策略
+        │
+数据源/API ── 连接器与同步任务 ── 原始/规范化存储 ── 解析/OCR/分类/版本
+        │                                             │
+        └──── 源权限/身份映射 ────────────────────────┤
+                                                      ▼
+                                      文档元数据 + ACL + 删除/保留状态
+                                                      │
+                                  混合索引（关键词 + 向量）/结构化查询
+                                                      │
+用户/API/MCP ── AI 工作流编排 ── 检索前授权过滤 ── 重排/证据组装
+                                                      │
+                               模型网关（云 API / 私有部署 / 路由策略）
+                                                      │
+                       输出校验/引用/拒答 ── 人工审批 ── 业务系统写入（可选）
+                                                      │
+                          审计、评测、成本、延迟、告警、反馈与回滚</code></pre>
+<p>关键实现约束：权限要随源数据同步并在检索时强制过滤；删除要在原文、解析文本、chunk、向量、缓存和备份策略中有明确传播规则；文档内容视为不可信输入；LLM 不能直接决定自己能看什么或能做什么。<strong>本地索引不等于本地推理，也不等于自动合规。</strong></p>
+<h2 id="9-当前建议与下一步决策">9. 当前建议与下一步决策</h2>
+<ul class="content-list">
+<li><strong>建议方向</strong>：建“企业 AI 数据与工作流平台”的最小可行闭环，而非一次性“把所有数据塞进向量库”。</li>
+<li><strong>建议首期</strong>：经授权的少量文档 + 单一部门/流程 + 有引用的只读 RAG + 用户权限过滤 + 可持续增量/删除同步 + 质量/成本/审计看板。</li>
+<li><strong>建议后续</strong>：先把读和草稿跑稳，再逐个加入受控写工具；模型选择、MCP、Agent 编排是可替换组件，不是需求本身。</li>
+<li><strong>需要业务方补齐的决策</strong>：行业与主流程；源系统和数据量；用户/角色；“本地”边界；敏感数据与司法辖区；目标部署；是否允许任何写操作；准确的 Posner 产品名；预算与验收指标。</li>
+</ul>
+<h3 id="参考资料优先一手来源">参考资料（优先一手来源）</h3>
+<ol class="content-list">
+<li><a href="https://platform.claude.com/cookbook/capabilities-retrieval-augmented-generation-guide" target="_blank" rel="noopener noreferrer">Anthropic Claude Cookbook：Retrieval augmented generation</a> — RAG 设计及检索/端到端评测示例。</li>
+<li><a href="https://learn.microsoft.com/en-us/graph/delta-query-overview" target="_blank" rel="noopener noreferrer">Microsoft Graph：Use delta query to track changes</a> — 增量同步、状态游标与后续变更获取模式。</li>
+<li><a href="https://www.anthropic.com/research/contextual-retrieval" target="_blank" rel="noopener noreferrer">Anthropic：Introducing Contextual Retrieval</a> — BM25、向量检索与重排序实验；供应商实验结果不应直接当作企业保证。</li>
+<li><a href="https://modelcontextprotocol.io/specification/2025-11-25" target="_blank" rel="noopener noreferrer">Model Context Protocol Specification（2025-11-25）</a> — MCP 的能力模型与用户同意、隐私、工具安全原则。规范后续可能更新，正式实施时需锁定客户端/服务端版本并重新审查授权方案。</li>
+<li><a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" target="_blank" rel="noopener noreferrer">NIST AI RMF：Generative AI Profile（NIST AI 600-1）</a> — 生成式 AI 风险管理框架，属自愿性风险管理参考。</li>
+<li><a href="https://cppa.ca.gov/regulations/pdf/ccpa_statute.pdf" target="_blank" rel="noopener noreferrer">California Consumer Privacy Act statute（CPPA）</a> — 加州消费者隐私法条文；适用性需法律评估。</li>
+<li><a href="https://jtt.sc.gov.cn/jtt/kjhxxh/2024/2/27/547251a172e748b5b001d9d38292d133.shtml" target="_blank" rel="noopener noreferrer">《中华人民共和国个人信息保护法》</a> — 个人信息处理的目的、最小必要、安全与保存期限等原则。</li>
+<li><a href="https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/" target="_blank" rel="noopener noreferrer">OWASP Top 10 for LLM Applications 2025</a> — LLM 应用安全风险参考；发布版本应在设计/上线时确认最新修订版。</li>
+</ol><footer>由 <code>ENTERPRISE_AI_KNOWLEDGE_BASE_REQUIREMENTS_CN.md</code> 自动生成 · 可通过仓库中的 <code>python scripts/render_markdown.py 源文件.md 输出文件.html</code> 重新生成</footer></article></div>
+<a class="back-top" href="#top">回到顶部 ↑</a>
+<script>
+const toc=document.querySelector('#toc-list');
+const headings=[...document.querySelectorAll('article h2,article h3')];
+headings.forEach((h,i)=>{if(!h.id)h.id='section-'+i;const li=document.createElement('li');if(h.tagName==='H3')li.className='level-3';const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;li.appendChild(a);toc.appendChild(li)});
+const root=document.documentElement;const saved=localStorage.getItem('reading-theme');if(saved)root.dataset.theme=saved;
+document.querySelector('#theme-toggle').addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';localStorage.setItem('reading-theme',root.dataset.theme)});
+document.querySelector('#print-page').addEventListener('click',()=>window.print());
+</script>
+</body></html>
